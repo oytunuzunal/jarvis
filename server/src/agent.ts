@@ -24,7 +24,12 @@ const isOpening = (s: Sahne) => normalizeTr(s.ses).startsWith(normalizeTr(BRIEF_
 
 function contextVars(device: Device, prevDevice: Device | null) {
   const now = new Date();
-  const tz = 'Europe/Istanbul';
+  let tz = process.env.JARVIS_TIMEZONE?.trim() || 'Europe/Warsaw';
+  try {
+    new Intl.DateTimeFormat('tr-TR', { timeZone: tz });
+  } catch {
+    tz = 'Europe/Warsaw';
+  }
   return {
     tarih: now.toLocaleDateString('tr-TR', { timeZone: tz, day: 'numeric', month: 'long', year: 'numeric' }),
     gun: now.toLocaleDateString('tr-TR', { timeZone: tz, weekday: 'long' }),
